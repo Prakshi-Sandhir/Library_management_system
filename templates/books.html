@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Books - Library</title>
+    <link rel="stylesheet" href="/static/books.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Library System</h1>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="#profile">Profile</a>
+                <a href="login.html">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="search-section">
+                <h2>Browse All Books</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="Search by title, author, ISBN, or category...">
+                    <button>Search</button>
+                </div>
+                <!-- <div class="filter-options">
+                    <select>
+                        <option>All Categories</option>
+                        <option>Fiction</option>
+                        <option>Non-Fiction</option>
+                        <option>Science</option>
+                        <option>History</option>
+                        <option>Biography</option>
+                    </select>
+                    <select>
+                        <option>All Authors</option>
+                        <option>George Orwell</option>
+                        <option>Jane Austen</option>
+                        <option>F. Scott Fitzgerald</option>
+                        <option>Harper Lee</option>
+                    </select>
+                </div> -->
+            </section>
+
+            <section class="books-section">
+                <div class="books-grid">
+                    {% for book in results %}
+                    <div class="book-card">
+                        <h3>{{book["Title"]}}</h3>
+                        <p class="author">{{book["Author"]}}</p>
+                        <p class="category">{{book["Category"]}}</p>
+                        <p class="isbn">ISBN: {{book["ISBN"]}}</p>
+                        <p class="availability">Available: {{book["Available"]}}</p>
+                        <p class="location">{{book["Location"]}}</p>
+                        <form action="/books/{{ book["_id"] }}">
+                            <button  class="view-btn" type="submit">View Details</button>
+                        </form>
+
+                        <!-- <button class="view-btn">View Details </button> -->
+                    </div>
+                    {% endfor %}
+
+                 
+                  
+                   
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

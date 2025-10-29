@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details - Library</title>
+    <link rel="stylesheet" href="/static/book.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Library System</h1>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="#profile">Profile</a>
+                <a href="login.html">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="book-details">
+                <div class="back-link">
+                    <a href="/dashboard">Back to Dashboard</a>
+                </div>
+                
+                <div class="book-info">
+                    <h1>{{details["Title"]}}</h1>
+                    
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="label">Author:</span>
+                            <span class="value">{{details["Title"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">ISBN:</span>
+                            <span class="value">{{details["ISBN"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Publisher:</span>
+                            <span class="value">{{details["Publisher"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Publication Year:</span>
+                            <span class="value">{{details["Publication Year"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Pages:</span>
+                            <span class="value">{{details["Pages"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Category:</span>
+                            <span class="value">{{details["Category"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Language:</span>
+                            <span class="value">{{details["Language"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Available Copies:</span>
+                            <span class="value">{{details["Available Copies"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Location:</span>
+                            <span class="value">{{details["Location"]}}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="label">Status:</span>
+                            <span class="value available">{{details["Status"]}}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="description">
+                        <h3>Description</h3>
+                        <p>{{details["Description"]}}</p>
+                    </div>
+                    
+                    <div class="actions">
+                        <form action="/borrow/{{ details["_id"] }}">
+                            <button  class="borrow-btn" type="submit">Burrow Book</button>
+                        </form>
+
+                        <!-- <button class="borrow-btn">Borrow Book</button> -->
+                        <!-- <button class="reserve-btn">Reserve Book</button> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

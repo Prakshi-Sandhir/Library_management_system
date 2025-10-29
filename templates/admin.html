@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Library</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Library Admin Panel</h1>
+            <div class="nav-links">
+                <a href="admin.html">Admin</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="login.html">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="search-section">
+                <div class="search-tabs">
+                    <button class="tab-btn active">Search Users</button>
+                    <button class="tab-btn">Search Books</button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="Search by name, email, or user ID...">
+                    <button>Search</button>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <h2>User Information</h2>
+                <div class="results-grid">
+                    <div class="user-card">
+                        <h3>John Doe</h3>
+                        <div class="user-details">
+                            <p><strong>User ID:</strong> U001</p>
+                            <p><strong>Email:</strong> john.doe@email.com</p>
+                            <p><strong>Phone:</strong> +1 234 567 8900</p>
+                            <p><strong>Join Date:</strong> 2024-01-15</p>
+                            <p><strong>Books Borrowed:</strong> 2</p>
+                            <p><strong>Overdue Books:</strong> 0</p>
+                            <p><strong>Status:</strong> <span class="status active">Active</span></p>
+                        </div>
+                        <div class="user-actions">
+                            <button class="edit-btn">Edit User</button>
+                            <button class="suspend-btn">Suspend</button>
+                        </div>
+                    </div>
+
+                    <div class="user-card">
+                        <h3>Jane Smith</h3>
+                        <div class="user-details">
+                            <p><strong>User ID:</strong> U002</p>
+                            <p><strong>Email:</strong> jane.smith@email.com</p>
+                            <p><strong>Phone:</strong> +1 234 567 8901</p>
+                            <p><strong>Join Date:</strong> 2024-02-20</p>
+                            <p><strong>Books Borrowed:</strong> 1</p>
+                            <p><strong>Overdue Books:</strong> 1</p>
+                            <p><strong>Status:</strong> <span class="status warning">Warning</span></p>
+                        </div>
+                        <div class="user-actions">
+                            <button class="edit-btn">Edit User</button>
+                            <button class="suspend-btn">Suspend</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Book Information</h2>
+                <div class="results-grid">
+                    <div class="book-card">
+                        <h3>The Great Gatsby</h3>
+                        <div class="book-details">
+                            <p><strong>Book ID:</strong> B001</p>
+                            <p><strong>Author:</strong> F. Scott Fitzgerald</p>
+                            <p><strong>ISBN:</strong> 978-0-7432-7356-5</p>
+                            <p><strong>Total Copies:</strong> 10</p>
+                            <p><strong>Available:</strong> 7</p>
+                            <p><strong>Borrowed:</strong> 3</p>
+                            <p><strong>Location:</strong> Section A, Shelf 5</p>
+                            <p><strong>Status

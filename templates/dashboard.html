@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Library System</h1>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="#profile">Profile</a>
+                <a href="login.html">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, msg in messages %}
+                    <div style="
+                        padding:10px;
+                        margin:10px 0;
+                        border-radius:5px;
+                        color:white;
+                        background-color:{% if category == 'error' %}#e74c3c{% elif category == 'success' %}#2ecc71{% else %}#3498db{% endif %};">
+                        {{ msg }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+            <section class="search-section">
+                <h2>Search Books</h2>
+                <form action="/books" method="GET" class="search-box">
+                    <input type="text" name="query" placeholder="Search by title, author, or ISBN..." required>
+                    <button type="submit">Search</button>
+                </form>
+            </section>
+            <section class="search-section">
+                <h2>Search By Categories (Books)</h2>
+                <form action="/search_category" method="POST">
+                    <div class="category-grid">
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="fiction">
+                            <span class="category-text">Fiction</span>
+                        </label>
+
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Romance">
+                            <span class="category-text">Romance</span>
+                        </label>
+
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Classic">
+                            <span class="category-text">Classic</span>
+                        </label>
+
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Dystopian">
+                            <span class="category-text">Dystopian</span>
+                        </label>
+
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Horror">
+                            <span class="category-text">Horror</span>
+                        </label>
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Historical">
+                            <span class="category-text">Historical</span>
+                        </label>
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Fantasy">
+                            <span class="category-text">Fantasy</span>
+                        </label>
+                       
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Adventure">
+                            <span class="category-text">Adventure</span>
+                        </label>
+                        <label class="category-label">
+                            <input type="checkbox" name="categories" value="Poetry">
+                            <span class="category-text">Poetry</span>
+                        </label>
+                         <label class="category-label">
+                            <input type="checkbox" name="categories" value="Psychological">
+                            <span class="category-text">Psychological</span>
+                        </label>
+                         <label class="category-label">
+                            <input type="checkbox" name="categories" value="Satire">
+                            <span class="category-text">Satire</span>
+                        </label>
+                         <label class="category-label">
+                            <input type="checkbox" name="categories" value="Modernist">
+                            <span class="category-text">Modernist</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="category-submit-btn">Search</button>
+                </form>
+            </section>
+            <section class="borrowed-books">
+                <h2>My Borrowed Books</h2>
+                <div class="books-grid">
+                    {% for book in burrowed %}
+                    <div class="book-card">
+                        <h3>{{book["Title"]}}</h3>
+                        <p>Author: {{book["Author"]}}</p> 
+                        <form action="/return/{{ book["_id"] }}">
+                            <button  class="return-btn" type="submit">Return</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="featured-books">
+                <h2>Featured Books</h2>
+                <div class="books-grid">
+                    {% for book in top_book %}
+                    <div class="book-card">
+    
+                        <h3>{{book["Title"]}}</h3>
+                        <p>Author:{{book["Author"]}}</p>
+                        <p>Available: {{book["Available Copies"]}}</p>
+                        <form action="/books/{{ book["_id"] }}">
+                            <button  class="borrow-btn" type="submit">View Details</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+            </section>
+
+            <section class="profile-section">
+                <h2>Profile Options</h2>
+                <div class="profile-options">
+                    <div class="profile-card">
+                        <h3>User Information</h3>
+                        <p>Name: {{user_info["Name"]}}</p>
+                        <p>Email: {{user_info["Email"]}}</p>
+                        <p>Phone: {{user_info["Phone_number"]}}</p>
+                        <p>Books Borrowed: {{ burrowed | length }}</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
